@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <meta
+      http-equiv="X-Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tic Tac Toe</h1>
+
+      <div class="scoreboard">
+        <div class="score-card x-card">
+          <div class="player-symbol">X</div>
+          <div class="player-name">তুমি</div>
+          <div class="score-value" id="score-x">0</div>
+        </div>
+        <div class="score-card draw-card">
+          <div class="player-symbol">~</div>
+          <div class="player-name">Draw</div>
+          <div class="score-value" id="score-draws">0</div>
+        </div>
+        <div class="score-card o-card">
+          <div class="player-symbol">O</div>
+          <div class="player-name">Computer</div>
+          <div class="score-value" id="score-o">0</div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status" id="status">Player X এর পালা</div>
+      </div>
+
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <button class="restart-btn" id="restart">New Game</button>
+    </div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

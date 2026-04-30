@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e0e0e0;
+  text-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  gap: 16px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 28px;
+  border-radius: 12px;
+  background: #16213e;
+  border: 2px solid transparent;
+  min-width: 100px;
+  transition: transform 0.2s;
+}
+
+.score-card.active {
+  transform: scale(1.05);
+}
+
+.x-card {
+  border-color: #4fc3f7;
+}
+
+.o-card {
+  border-color: #ef5350;
+}
+
+.draw-card {
+  border-color: #78909c;
+}
+
+.player-symbol {
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.x-card .player-symbol {
+  color: #4fc3f7;
+}
+
+.o-card .player-symbol {
+  color: #ef5350;
+}
+
+.draw-card .player-symbol {
+  color: #78909c;
+}
+
+.player-name {
+  font-size: 0.75rem;
+  color: #90a4ae;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 8px;
+  color: #fff;
+}
+
+/* Status */
+.status-bar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.status {
+  font-size: 1.1rem;
+  color: #b0bec5;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.status.x-turn {
+  color: #4fc3f7;
+}
+
+.status.o-turn {
+  color: #ef5350;
+}
+
+.status.winner {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffd54f;
+}
+
+.status.draw {
+  color: #78909c;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  gap: 10px;
+}
+
+.cell {
+  background: #16213e;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 900;
+  cursor: pointer;
+  border: 2px solid #0f3460;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+  user-select: none;
+}
+
+.cell:hover:not(.taken) {
+  background: #0f3460;
+  border-color: #4a5568;
+  transform: scale(1.03);
+}
+
+.cell.x {
+  color: #4fc3f7;
+  cursor: default;
+}
+
+.cell.o {
+  color: #ef5350;
+  cursor: default;
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.winning {
+  background: #0f3460;
+  border-color: #ffd54f;
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Restart Button */
+.restart-btn {
+  padding: 12px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  color: #4fc3f7;
+  border: 2px solid #4fc3f7;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.restart-btn:hover {
+  background: #4fc3f7;
+  color: #1a1a2e;
+  transform: scale(1.04);
+}
+
+.restart-btn:active {
+  transform: scale(0.97);
+}
